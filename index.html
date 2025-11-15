@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bingo</title>
+  </head>
+  <body>
+    <input type="text" name="send" id="send" />
+    <input
+      type="button"
+      onclick="sendMessage()"
+      name=""
+      id="button"
+      value="Click"
+    />
+    <script>
+      const socket = new WebSocket("ws://localhost:8080/Bingo/chat");
+      function sendMessage() {
+        var inputMessage = document.querySelector("#send").value;
+        socket.send(inputMessage);
+      }
+
+      socket.onopen = () => {
+        console.log("Connected");
+      };
+
+      socket.onmessage = (event) => {
+        console.log("Received: " + event.data);
+      };
+
+      socket.onclose = () => console.log("Disconnected");
+    </script>
+  </body>
+</html>
